@@ -1,6 +1,7 @@
 package levelTask.test;
 
 import levelTask.dominio.Task;
+import levelTask.dominio.TipoTarefa;
 
 
 import java.util.ArrayList;
@@ -19,7 +20,8 @@ public class Test01 {
                     " \n ola oq gostaria de fazer \n" +
                             "1 - Criar tarefa\n" +
                             "2 - Listar tarefas\n" +
-                            "3 - Sair \n"  );
+                            "3 - Concluir tarefa\n"+
+                            "4 - Sair \n"  );
             int alternativa = sc.nextInt();
 
             sc.nextLine();
@@ -42,12 +44,34 @@ public class Test01 {
                     System.out.println("Seguintes tarefas cadastradas: \n");
                     int contador = 1;
                     for (Task atv : atividade) {
-                        System.out.println(contador + " - " + atv.getNome() + " ( " + atv.getXp() + " XP " + " ) ");
+                        System.out.println(contador + " - " + atv.getNome() + " ( " + atv.getXp() + " XP " + " ) "+ atv.getTipoTarefa()  );
                         contador++;
                     }
                 }
                 break;
-            case 3: vamo = false;
+
+
+
+                case 3:
+                    System.out.println("qual tarefa deseja concluir ");
+                    if(atividade.isEmpty()) {
+                        System.out.println("Nenhuma tarefa cadastrada. \n");
+                        }
+
+                    else {
+                        int contador = 1;
+                        for (Task atv : atividade) {
+                            System.out.println(contador + " - " + atv.getNome() + " ( " + atv.getXp() + " XP " + " ) ");
+                            contador++;
+                        }
+                        int escolha = sc.nextInt();
+                        Task escolhida = atividade.get(escolha - 1);
+                        System.out.println("parabens vc concluiu " + escolhida.getNome());
+                        escolhida.setTipoTarefa(TipoTarefa.Concluida);
+                    }
+                    break;
+
+                case 4: vamo = false;
                 break;
 
             default:
